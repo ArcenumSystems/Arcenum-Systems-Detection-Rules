@@ -35,7 +35,7 @@
 </div>
 
 > **Author:** Pradhyumna Ghogare
-> **Copyright:** © 2024 Pradhyumna Ghogare / Arcenum Systems
+> **Copyright:** © 2026 Pradhyumna Ghogare / Arcenum Systems
 > **Project:** Arcenum Systems Universal Threat Detection Engine
 > **Version:** 3.0.0
 > **MITRE ATT&CK:** v14.0
@@ -274,4 +274,4 @@ DM on GitHub or email — free coverage gap assessment available.
 ---
 
 *Engineered for adversaries who think no one is watching.*
-**— Pradhyumna Ghogare, Arcenum Systems © 2024**
+**— Pradhyumna Ghogare, Arcenum Systems © 2026**
