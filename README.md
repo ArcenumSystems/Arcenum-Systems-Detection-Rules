@@ -264,6 +264,7 @@ Every rule contains a `TROUBLESHOOTING` section. If a rule is not firing:
 - 🔗 **GitHub:** [github.com/PradhyumnaGhogare](https://github.com/PradhyumnaGhogare)
 - 🏢 **Arcenum Systems:** [github.com/ArcenumSystems](https://github.com/ArcenumSystems)
 - 📧 **Engage:** pradhyumna.ghogare.career@gmail.com
+- 💼 **Linkedin** https://www.linkedin.com/in/pradhyumna-ghogare-513002347
 
 ---
 
