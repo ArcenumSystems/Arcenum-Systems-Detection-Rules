@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="https://img.shields.io/github/stars/ArcenumSystems/Detection-Rules?style=for-the-badge&color=yellow&logo=github" />
+  <img src="https://img.shields.io/github/stars/ArcenumSystems/Detection-Rules?style=for-the-badge&color=yellow&logo=github&cacheSeconds=3600" />
   <img src="https://img.shields.io/github/forks/ArcenumSystems/Detection-Rules?style=for-the-badge&color=blue&logo=github" />
   <img src="https://img.shields.io/github/issues/ArcenumSystems/Detection-Rules?style=for-the-badge&color=red&logo=github" />
   <img src="https://img.shields.io/github/last-commit/ArcenumSystems/Detection-Rules?style=for-the-badge&color=green&logo=github" />
