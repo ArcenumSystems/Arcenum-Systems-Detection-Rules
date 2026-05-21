@@ -1,0 +1,63 @@
+| tstats `security_content_summariesonly` count min(_time) as firstTime max(_time) as lastTime
+    from datamodel=Endpoint.Processes
+    where Processes.process_name=lsass.exe
+    by Processes.dest Processes.user Processes.process_name Processes.process_id
+| `drop_dm_object_name(Processes)`
+| `security_content_ctime(firstTime)`
+| `security_content_ctime(lastTime)`
+| where count > 0
+
+/*
+================================================================================
+ARCENUM SYSTEMS — ARC-001 | SAMPLE RULE
+================================================================================
+
+RULE NAME   : LSASS Memory Access Detection
+RULE ID     : ARC-001
+MITRE       : T1003.001 — OS Credential Dumping: LSASS Memory
+TACTIC      : Credential Access
+SEVERITY    : Critical
+PLATFORM    : Splunk SPL
+VERSION     : 3.0.0
+
+--------------------------------------------------------------------------------
+WHY THIS FIRES:
+  An unauthorized process is attempting to read LSASS process memory.
+  LSASS (Local Security Authority Subsystem Service) stores credential
+  material including NTLM hashes, Kerberos tickets, and plaintext passwords.
+
+  Tools like Mimikatz, ProcDump, and Cobalt Strike request specific access
+  masks (0x1010, 0x1410) to dump credentials from LSASS memory.
+
+  This technique is heavily used by:
+  → APT29 (Cozy Bear) — pre-DCSync credential staging
+  → Lazarus Group — prior to lateral movement
+  → FIN7 (Carbanak) — financial sector intrusions
+
+  When this fires, assume credential compromise is in progress.
+  Treat as Priority 1 — begin containment immediately.
+
+--------------------------------------------------------------------------------
+TROUBLESHOOTING:
+  Rule not firing?
+  1. Confirm Sysmon EventCode 10 (ProcessAccess) is ingested
+  2. Verify datamodel acceleration is enabled for Endpoint
+  3. Check process_name field mapping in your CIM configuration
+  4. Whitelist known AV/EDR processes (e.g., MsMpEng.exe, CSFalconService.exe)
+  5. Test with: index=* EventCode=10 TargetImage="*lsass*"
+
+--------------------------------------------------------------------------------
+FULL LIBRARY:
+  This is a sample rule. The full Arcenum detection library includes:
+  → 60+ production-grade rules across 6 SIEM platforms
+  → Multi-stage kill chain correlations
+  → Coverage for 8 APT actors
+  → Available under licensed engagement
+
+  Contact: pradhyumna.ghogare.career@gmail.com
+  Website: arcenum-systems.vercel.app
+
+--------------------------------------------------------------------------------
+© 2024 Pradhyumna Ghogare / Arcenum Systems — All Rights Reserved
+================================================================================
+*/

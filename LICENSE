@@ -1,0 +1,41 @@
+ARCENUM SYSTEMS PROPRIETARY LICENSE
+Copyright (c) 2024 Pradhyumna Ghogare / Arcenum Systems
+All Rights Reserved.
+
+TERMS AND CONDITIONS:
+
+1. OWNERSHIP
+   All detection rules, correlation logic, APT fingerprints, kill chain models,
+   validation methodology, and associated code in this repository are the exclusive
+   intellectual property of Pradhyumna Ghogare / Arcenum Systems.
+
+2. PERMITTED USE
+   Sample rules and code provided in this repository may be used for:
+   - Personal evaluation and testing in non-production environments
+   - Educational reference with attribution to Arcenum Systems
+
+3. RESTRICTIONS
+   You may NOT, without explicit written authorization from Arcenum Systems:
+   - Use detection logic in commercial products or services
+   - Redistribute, resell, or sublicense any detection content
+   - Remove or alter copyright notices or attribution
+   - Deploy full rule sets obtained from this repository in production environments
+
+4. LICENSED ENGAGEMENTS
+   Full detection library (60+ rules), complete AVE pipeline, and production
+   deployment rights are available exclusively through licensed engagements.
+   Contact: pradhyumna.ghogare.career@gmail.com
+
+5. ATTRIBUTION
+   Any permitted use must include clear attribution:
+   "Detection rules by Pradhyumna Ghogare / Arcenum Systems
+    github.com/ArcenumSystems"
+
+6. DISCLAIMER
+   This software is provided for authorized security testing only.
+   Use against systems without explicit permission is prohibited.
+   Arcenum Systems accepts no liability for unauthorized or improper use.
+
+For licensing inquiries: pradhyumna.ghogare.career@gmail.com
+Website: arcenum-systems.vercel.app
+GitHub: github.com/ArcenumSystems

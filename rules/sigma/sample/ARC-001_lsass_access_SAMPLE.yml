@@ -1,0 +1,65 @@
+title: LSASS Memory Access Detection
+id: arc-001-lsass-sample
+status: production
+description: |
+  Detects unauthorized access to LSASS process memory.
+  Common in credential dumping attacks using Mimikatz, ProcDump, or Cobalt Strike.
+  Seen heavily in APT29, Lazarus Group, and FIN7 operations.
+
+author: Pradhyumna Ghogare / Arcenum Systems
+date: 2024/01/01
+modified: 2024/01/01
+version: 3.0
+
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+  - https://github.com/ArcenumSystems
+
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+  - arcenum.apt29
+  - arcenum.lazarus
+  - arcenum.fin7
+
+logsource:
+  product: windows
+  category: process_access
+
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains:
+      - '0x1010'
+      - '0x1410'
+      - '0x143a'
+      - '0x1438'
+  filter_legitimate:
+    SourceImage|endswith:
+      - '\MsMpEng.exe'
+      - '\CSFalconService.exe'
+      - '\csagent.exe'
+  condition: selection and not filter_legitimate
+
+falsepositives:
+  - Legitimate AV/EDR products (whitelist in filter_legitimate)
+  - Memory analysis tools in authorized use
+
+level: critical
+
+fields:
+  - SourceImage
+  - TargetImage
+  - GrantedAccess
+  - CallTrace
+
+# ================================================================================
+# WHY THIS FIRES:
+#   Unauthorized process requested read access to LSASS memory.
+#   Access masks 0x1010/0x1410 are Mimikatz signatures.
+#   Treat as credential compromise in progress — Priority 1.
+#
+# FULL LIBRARY:
+#   Sample only. Full library: arcenum-systems.vercel.app
+#   © 2024 Pradhyumna Ghogare / Arcenum Systems
+# ================================================================================

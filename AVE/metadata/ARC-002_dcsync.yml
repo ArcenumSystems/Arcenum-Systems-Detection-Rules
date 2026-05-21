@@ -1,0 +1,31 @@
+rule_id: ARC-002
+name: DCSync Attack Detection
+description: Detects DCSync attacks where adversaries simulate domain controller replication to extract credentials.
+
+mitre:
+  tactic: Credential Access
+  technique: T1003.006
+  technique_name: OS Credential Dumping - DCSync
+
+threat_actors:
+  - APT29
+  - APT41
+
+severity: critical
+
+platforms:
+  splunk: rules/splunk/ARC-002_dcsync.spl
+  sentinel: rules/sentinel/ARC-002_dcsync.kql
+  elastic: rules/elastic/ARC-002_dcsync.toml
+  crowdstrike: rules/crowdstrike/ARC-002_dcsync.fql
+  chronicle: rules/chronicle/ARC-002_dcsync.yaral
+  sigma: rules/sigma/ARC-002_dcsync.yml
+
+tags:
+  - credential-access
+  - dcsync
+  - active-directory
+  - apt29
+
+validated: false
+last_updated: 2024-01-01

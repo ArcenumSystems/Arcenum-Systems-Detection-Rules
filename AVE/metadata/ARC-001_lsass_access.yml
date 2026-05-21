@@ -1,0 +1,32 @@
+rule_id: ARC-001
+name: LSASS Memory Access Detection
+description: Detects unauthorized access to LSASS process memory — common in credential dumping attacks.
+
+mitre:
+  tactic: Credential Access
+  technique: T1003.001
+  technique_name: OS Credential Dumping - LSASS Memory
+
+threat_actors:
+  - APT29
+  - Lazarus Group
+  - FIN7
+
+severity: critical
+
+platforms:
+  splunk: rules/splunk/ARC-001_lsass_access.spl
+  sentinel: rules/sentinel/ARC-001_lsass_access.kql
+  elastic: rules/elastic/ARC-001_lsass_access.toml
+  crowdstrike: rules/crowdstrike/ARC-001_lsass_access.fql
+  chronicle: rules/chronicle/ARC-001_lsass_access.yaral
+  sigma: rules/sigma/ARC-001_lsass_access.yml
+
+tags:
+  - credential-access
+  - lsass
+  - memory-dump
+  - mimikatz
+
+validated: false
+last_updated: 2024-01-01

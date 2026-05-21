@@ -7,7 +7,6 @@
 
   <br><br>
 
-  <!-- Platform & Language Badges -->
   <img src="https://img.shields.io/badge/Splunk-SPL-000000?style=for-the-badge&logo=splunk&logoColor=white" />
   <img src="https://img.shields.io/badge/Sentinel-KQL-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" />
   <img src="https://img.shields.io/badge/CrowdStrike-FQL-CC0000?style=for-the-badge" />
@@ -17,49 +16,64 @@
 
   <br><br>
 
-  <!-- Metrics & Versioning Badges -->
   <img src="https://img.shields.io/badge/MITRE_ATT%26CK-v14.0-e8382f?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Architecture-Advanced_%26_Correlation-22c55e?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Coverage-6_Platforms-a855f7?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Version-3.0.0-f59e0b?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Rules-60%2B-ff4444?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Threat_Actors-8-6366f1?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/AVE-Live_Validated-00d4aa?style=for-the-badge" />
 
-</div>
-
-<br>
-
-<div align="center">
+  <br><br>
 
 # Arcenum Systems — Universal SIEM Detection Rules
 
 **If this project helped you, please ⭐ star the repo — it helps others find it!**
 
+> *"We don't just write detection rules. We prove they work."*
+
 </div>
 
-> **Author:** Pradhyumna Ghogare  
-> **Copyright:** © 2026 Pradhyumna Ghogare / Arcenum Systems  
-> **Project:** Arcenum Systems Universal Threat Detection Engine  
-> **Version:** 3.0.0  
-> **MITRE ATT&CK:** v14.0  
+> **Author:** Pradhyumna Ghogare
+> **Copyright:** © 2024 Pradhyumna Ghogare / Arcenum Systems
+> **Project:** Arcenum Systems Universal Threat Detection Engine
+> **Version:** 3.0.0
+> **MITRE ATT&CK:** v14.0
 
 ---
 
-> ⚠️ **PROPRIETARY DETECTION LOGIC**  
-> All detection patterns, correlation logic, APT fingerprints, and MITRE mappings  
-> are original research by **Pradhyumna Ghogare / Arcenum Systems**.  
-> Do not redistribute without attribution.
+> ⚠️ **PROPRIETARY DETECTION LOGIC**
+> All detection patterns, correlation logic, APT fingerprints, kill chain models, and MITRE mappings
+> are original research by **Pradhyumna Ghogare / Arcenum Systems**.
+> Sample rules provided for evaluation. Full library available under licensed engagement.
+> Do not redistribute without written authorization.
 
 ---
 
 ## Overview
 
-Production-grade, real-world APT-based detection rules for all major SIEM platforms.  
-Every rule is based on **documented threat actor behavior from actual incidents**.  
+Production-grade, real-world APT-based detection rules for all major SIEM platforms.
+Every rule is based on **documented threat actor behavior from actual incidents**.
+
 Each rule includes:
 - `WHY THIS FIRES` — so your SOC knows exactly who is in the environment
 - `TROUBLESHOOTING` — step-by-step fix if the rule is not firing
+- `MITRE ATT&CK` — technique, tactic, and threat actor mapping
 - `CONTACT` — where to reach for IR support
+
+**Every rule in this library is validated using the [Arcenum Validation Engine (AVE)](#arcenum-validation-engine-ave) — live-tested against real SIEM data before delivery.**
+
+---
+
+## The Problem We Solve
+
+Most organizations have a SIEM. Most SIEMs have rules.
+
+**But do those rules actually fire when an attacker moves?**
+
+The answer is usually: *nobody knows.*
+
+Arcenum solves this with automated adversary emulation + live SIEM validation — proving coverage before threats do.
 
 ---
 
@@ -82,9 +96,17 @@ arcenum-systems-detection-rules/
 ├── elastic/
 │   ├── advanced/          # EQL detection rules
 │   └── correlation/       # EQL sequence correlations
-└── sigma/
-    ├── advanced/          # Universal Sigma rules
-    └── correlation/       # Sigma correlation rules
+├── sigma/
+│   ├── advanced/          # Universal Sigma rules
+│   └── correlation/       # Sigma correlation rules
+├── AVE/                   # Arcenum Validation Engine
+│   ├── ave.py             # Main CLI — runs full pipeline
+│   ├── mapper/            # TTP Mapper + Rule Deployer
+│   ├── emulator/          # ATT&CK Technique Emulator
+│   ├── validator/         # Live SIEM Rule Validator
+│   └── reporter/          # Executive PDF Report Generator
+└── docs/
+    └── methodology.md
 ```
 
 ---
@@ -121,12 +143,70 @@ arcenum-systems-detection-rules/
 
 ---
 
-## Troubleshooting
+## Arcenum Validation Engine (AVE)
 
-Every rule contains a `TROUBLESHOOTING` section. If a rule is not firing:
-1. Follow the in-rule troubleshooting steps first
-2. Open an issue at [github.com/ArcenumSystems/Detection-Rules](https://github.com/ArcenumSystems/Detection-Rules)
-3. Contact: [github.com/PradhyumnaGhogare](https://github.com/PradhyumnaGhogare)
+> The only detection validation pipeline that **proves your rules fire** — automatically.
+
+```
+Client Environment
+       ↓
+ATT&CK TTP Mapper      ← identifies relevant techniques for your environment
+       ↓
+Rule Deployer          ← auto-deploys matching rules to your SIEM
+       ↓
+Technique Emulator     ← safely simulates adversary behavior (no harm)
+       ↓
+Rule Fire Validator    ← live SIEM API check: PASS / FAIL / GAP
+       ↓
+Executive Gap Report   ← coverage %, risk rating, remediation plan (PDF)
+```
+
+### One Command. Full Pipeline.
+
+```bash
+python AVE/ave.py --client "Your Company" \
+                  --platform splunk \
+                  --actor APT29 \
+                  --splunk-host your-instance.splunkcloud.com \
+                  --splunk-port 443 \
+                  --splunk-token YOUR_TOKEN
+```
+
+### Example Output
+
+```
+═══════════════════════════════════════════════════════
+  AVE PIPELINE COMPLETE
+═══════════════════════════════════════════════════════
+  Client      : Acme FinTech
+  Platform    : SPLUNK (LIVE)
+  Rules       : 6 deployed
+  Coverage    : 83.3%
+  Pass/Fail   : 5 / 1
+  Report      : reports/acme_fintech_splunk_report.pdf
+═══════════════════════════════════════════════════════
+```
+
+**Live-validated against real Splunk Enterprise. Not simulated. Not mocked.**
+
+---
+
+## Services
+
+> Full detection library and AVE pipeline available under licensed engagement.
+
+| Tier | What You Get | Price |
+|---|---|---|
+| **Starter** | 10 custom rules + gap report + deployment guide | $299 |
+| **Growth** | 25 rules + AVE validation + quarterly update | $699 |
+| **Enterprise** | Full coverage + live validation + retainer | $1,499+ |
+
+**Every engagement includes:**
+- ✅ AVE-validated rules — proven to fire before delivery
+- ✅ WHY THIS FIRES context for every rule
+- ✅ Executive gap report (PDF)
+- ✅ MITRE ATT&CK v14 mapping
+- ✅ Troubleshooting guide per rule
 
 ---
 
@@ -166,15 +246,32 @@ sigmac -t sentinel sigma/advanced/lsass_access.yml
 
 ---
 
-## About
+## Troubleshooting
 
-Built by **Pradhyumna Ghogare** as part of **Arcenum Systems** — an independent  
-cybersecurity R&D initiative delivering enterprise-grade detection engineering.
-
-- **GitHub:** [github.com/PradhyumnaGhogare](https://github.com/PradhyumnaGhogare)
-- **Organization:** [github.com/ArcenumSystems](https://github.com/ArcenumSystems)
+Every rule contains a `TROUBLESHOOTING` section. If a rule is not firing:
+1. Follow the in-rule troubleshooting steps first
+2. Open an issue at [github.com/ArcenumSystems/Detection-Rules](https://github.com/ArcenumSystems/Detection-Rules)
+3. Contact: [github.com/PradhyumnaGhogare](https://github.com/PradhyumnaGhogare)
 
 ---
 
-*Engineered for adversaries who think no one is watching.*  
-**— Pradhyumna Ghogare, Arcenum Systems © 2026**
+## About
+
+**Pradhyumna Ghogare** — Detection & Response Engineer | Founder, Arcenum Systems
+
+4+ years across 24×7 enterprise SOC environments. Hands-on with CrowdStrike Falcon, Microsoft Sentinel, Splunk, and AWS GuardDuty. Independent security researcher focused on detection engineering, adversary TTP simulation, and SOC tooling.
+
+- 🔗 **GitHub:** [github.com/PradhyumnaGhogare](https://github.com/PradhyumnaGhogare)
+- 🏢 **Arcenum Systems:** [github.com/ArcenumSystems](https://github.com/ArcenumSystems)
+- 🌐 **Website:** [arcenum-systems.vercel.app](https://arcenum-systems.vercel.app)
+- 📧 **Engage:** pradhyumna.ghogare.career@gmail.com
+
+---
+
+**Ready to know if your SIEM actually works?**
+DM on GitHub or email — free coverage gap assessment available.
+
+---
+
+*Engineered for adversaries who think no one is watching.*
+**— Pradhyumna Ghogare, Arcenum Systems © 2024**

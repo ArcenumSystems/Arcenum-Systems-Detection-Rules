@@ -1,0 +1,50 @@
+// ================================================================================
+// ARCENUM SYSTEMS — ARC-001 | SAMPLE RULE
+// ================================================================================
+// RULE NAME   : LSASS Memory Access Detection
+// RULE ID     : ARC-001
+// MITRE       : T1003.001 — OS Credential Dumping: LSASS Memory
+// TACTIC      : Credential Access
+// SEVERITY    : Critical
+// PLATFORM    : Microsoft Sentinel (KQL)
+// ================================================================================
+
+SecurityEvent
+| where EventID == 4656
+| where ObjectName has "lsass"
+| where AccessMask in ("0x1010", "0x1410", "0x143A", "0x1438")
+| where SubjectUserName !endswith "$"
+| project
+    TimeGenerated,
+    Computer,
+    SubjectUserName,
+    ObjectName,
+    AccessMask,
+    ProcessName
+| extend
+    RuleID = "ARC-001",
+    MITRETechnique = "T1003.001",
+    Severity = "Critical",
+    ThreatActors = "APT29, Lazarus Group, FIN7"
+
+// ================================================================================
+// WHY THIS FIRES:
+//   Process requested handle to LSASS with suspicious access rights.
+//   Access masks 0x1010 / 0x1410 are characteristic of Mimikatz and
+//   similar credential dumping tools requesting PROCESS_VM_READ access.
+//
+//   Seen in APT29 Golden Ticket operations and Lazarus Group pre-staging.
+//   When this fires — credential compromise should be assumed.
+//
+// TROUBLESHOOTING:
+//   1. Enable Object Access Auditing via GPO
+//   2. Confirm SecurityEvent table is connected and ingesting
+//   3. Filter SubjectUserName to reduce AV/EDR false positives
+//   4. Test with: SecurityEvent | where EventID == 4656 | take 10
+//
+// FULL LIBRARY:
+//   This is a sample. Full library: arcenum-systems.vercel.app
+//   Contact: pradhyumna.ghogare.career@gmail.com
+// ================================================================================
+// © 2024 Pradhyumna Ghogare / Arcenum Systems — All Rights Reserved
+// ================================================================================

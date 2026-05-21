@@ -1,0 +1,31 @@
+rule_id: ARC-003
+name: AMSI Bypass Detection
+description: Detects attempts to bypass Windows Antimalware Scan Interface (AMSI) — used by APT29 to evade detection.
+
+mitre:
+  tactic: Defense Evasion
+  technique: T1562.001
+  technique_name: Impair Defenses - Disable or Modify Tools
+
+threat_actors:
+  - APT29
+  - Scattered Spider
+
+severity: high
+
+platforms:
+  splunk: rules/splunk/ARC-003_amsi_bypass.spl
+  sentinel: rules/sentinel/ARC-003_amsi_bypass.kql
+  elastic: rules/elastic/ARC-003_amsi_bypass.toml
+  crowdstrike: rules/crowdstrike/ARC-003_amsi_bypass.fql
+  chronicle: rules/chronicle/ARC-003_amsi_bypass.yaral
+  sigma: rules/sigma/ARC-003_amsi_bypass.yml
+
+tags:
+  - defense-evasion
+  - amsi
+  - powershell
+  - apt29
+
+validated: false
+last_updated: 2024-01-01
