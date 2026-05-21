@@ -263,7 +263,6 @@ Every rule contains a `TROUBLESHOOTING` section. If a rule is not firing:
 
 - 🔗 **GitHub:** [github.com/PradhyumnaGhogare](https://github.com/PradhyumnaGhogare)
 - 🏢 **Arcenum Systems:** [github.com/ArcenumSystems](https://github.com/ArcenumSystems)
-- 🌐 **Website:** [arcenum-systems.vercel.app](https://arcenum-systems.vercel.app)
 - 📧 **Engage:** pradhyumna.ghogare.career@gmail.com
 
 ---
